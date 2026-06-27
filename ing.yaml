@@ -1,0 +1,31 @@
+---
+kind: Ingress
+apiVersion: networking.k8s.io/v1
+metadata:
+  name: myingress
+
+spec:
+  ingressClassName: nginx
+
+
+  tls:
+  - hosts:
+    - aide-v.xyz
+    secretName: aide-v-tls
+
+
+
+  rules:
+  - host: aide-v.xyz
+
+
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+
+        backend:
+          service:
+            name: nginx-service
+            port:
+             number: 80
